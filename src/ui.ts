@@ -1,4 +1,5 @@
 import { html, nothing, render, type TemplateResult } from 'lit-html';
+import { galleryIn, installGalleries, stepGallery } from './gallery';
 import { unsafeHTML } from 'lit-html/directives/unsafe-html.js';
 import {
   createFeed,
@@ -439,8 +440,11 @@ function followWheel(root: HTMLElement) {
   root.addEventListener(
     'wheel',
     (event) => {
-      // Ctrl + wheel is the browser's zoom.
+      // Ctrl + wheel is the browser's zoom. A sideways swipe of a touchpad, or
+      // Shift + wheel over a gallery, moves the gallery, not the stories.
       if (event.ctrlKey || event.deltaY === 0 || inFilterSheet(event)) return;
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (event.shiftKey && (event.target as Element | null)?.closest?.('[data-potok-gallery]')) return;
 
       const direction: Direction = event.deltaY > 0 ? 1 : -1;
       if (!moved && scrollableBody(root, direction)) return;
@@ -483,6 +487,7 @@ export function mountFeed(root: HTMLElement) {
   });
 
   followWheel(root);
+  installGalleries();
 
   window.addEventListener('keydown', (event) => {
     // Arrows change the day in a date field.
@@ -494,6 +499,15 @@ export function mountFeed(root: HTMLElement) {
     } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
       event.preventDefault();
       step(root, -1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      // A strip with the focus scrolls by itself; otherwise the story on screen's gallery moves.
+      if ((event.target as Element | null)?.closest?.('[data-gallery-strip]')) return;
+
+      const strip = galleryIn(root.querySelectorAll('.feed-card')[currentIndex(root)]);
+      if (!strip) return;
+
+      event.preventDefault();
+      stepGallery(strip, event.key === 'ArrowRight' ? 1 : -1);
     }
   });
 

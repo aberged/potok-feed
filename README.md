@@ -2,7 +2,7 @@
 
 Potok aplikacija koja simulira news-feed. Jedna grupa je jedna vest, a njen opis je tekst vesti. Svajpom se ide redom kroz vesti. Dole su datum objave, reakcije, deljenje i dugme **Komentari**, koje vodi u razgovor o vesti. Dugme sa datumom otvara filter po datumu. Vest može da bude i aplikacija, koju pokreće dugme **Otvori**.
 
-Napravljena je po šablonu [potok-vite](https://github.com/aberged/potok-vite/tree/align-alt-descriptions). Aplikacija je jedan fajl, `dist/potok-build.html`, koji se nalepi kao opis grupe sa uključenim „Koristi API“.
+Napravljena je po šablonu [potok-vite](https://github.com/aberged/potok-vite). Aplikacija je jedan fajl, `dist/potok-build.html`, koji se nalepi kao opis grupe sa uključenim „Koristi API“.
 
 Traži `listSubgroups`, `openGroup`, `toggleGroupReaction`, `pickEmoji`, `shareGroup`, `linkGroup` i `getLinkedGroup` iz App API-ja, pa radi tek uz verziju potok-a koja ih ima.
 
